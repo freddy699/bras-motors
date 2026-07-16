@@ -1,0 +1,225 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Bras Motors — Digital Flagship Design System.
+ * Deep matte black, charcoal, warm white, champagne gold.
+ * Editorial, cinematic, minimal.
+ * All color values use oklch.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-obsidian: var(--obsidian);
+  --color-charcoal: var(--charcoal);
+  --color-graphite: var(--graphite);
+  --color-warm-white: var(--warm-white);
+  --color-bone: var(--bone);
+  --color-champagne: var(--champagne);
+  --color-champagne-soft: var(--champagne-soft);
+  --color-hairline: var(--hairline);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --tracking-editorial: 0.32em;
+}
+
+:root {
+  --radius: 0.125rem;
+
+  /* Cinematic dark canvas */
+  --obsidian: oklch(0.09 0.003 60);
+  --background: oklch(0.075 0.003 60);
+  --charcoal: oklch(0.14 0.004 60);
+  --graphite: oklch(0.22 0.005 60);
+  --hairline: oklch(0.28 0.006 70 / 0.35);
+
+  /* Warm neutrals */
+  --warm-white: oklch(0.965 0.008 80);
+  --bone: oklch(0.88 0.012 80);
+  --foreground: oklch(0.94 0.008 80);
+
+  /* Champagne accent */
+  --champagne: oklch(0.78 0.075 82);
+  --champagne-soft: oklch(0.62 0.06 82);
+
+  --muted: oklch(0.18 0.004 60);
+  --muted-foreground: oklch(0.62 0.012 70);
+  --card: oklch(0.11 0.003 60);
+  --card-foreground: var(--foreground);
+  --primary: var(--champagne);
+  --primary-foreground: var(--obsidian);
+  --border: var(--hairline);
+  --input: oklch(0.2 0.005 60);
+  --ring: var(--champagne);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-obsidian);
+  }
+}
+
+/* ---------- Editorial utilities ---------- */
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: var(--tracking-editorial);
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+@utility eyebrow-muted {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: var(--tracking-editorial);
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-hairline) 20%,
+    var(--color-hairline) 80%,
+    transparent
+  );
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.05rem 2rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-obsidian);
+  background: var(--color-warm-white);
+  border: 1px solid var(--color-warm-white);
+  transition: all 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover {
+    background: var(--color-champagne);
+    border-color: var(--color-champagne);
+    color: var(--color-obsidian);
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.05rem 2rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-warm-white);
+  background: transparent;
+  border: 1px solid oklch(0.7 0.01 80 / 0.35);
+  transition: all 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover {
+    border-color: var(--color-champagne);
+    color: var(--color-champagne);
+  }
+}
+
+@utility link-underline {
+  position: relative;
+  display: inline-block;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after {
+    transform-origin: left;
+    transform: scaleX(1);
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@utility reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+}
